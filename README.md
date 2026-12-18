@@ -1,82 +1,76 @@
-# 个人主页 · 作品集 + 简历
+# 梁家浩 · 个人主页与作品集
 
-一个纯静态（HTML / CSS / JS，零依赖、零构建）的个人网站，单页滚动式，用于展示个人经历、作品与项目。
+[访问主页](https://liangle0709le.github.io/personal-website/) · [浏览作品集](https://liangle0709le.github.io/personal-website/#projects) · [项目经历](https://liangle0709le.github.io/personal-website/#experience) · [个人荣誉](https://liangle0709le.github.io/personal-website/#honors) · [联系我](https://liangle0709le.github.io/personal-website/#contact)
 
-## 目录结构
+我在南京农业大学学习设施农业科学与工程，主要做温室设计、机械建模和程序化视频。这个网站收录了我从施工图还原的温室模型、参与研发的叶菜栽培系统，以及围绕农业、校园和科研创作的短片。
 
-```
-.
-├── index.html          # 主页面（所有区块）
-├── css/style.css       # 样式（顶部有主题色变量，改色只需改这里）
-├── js/main.js          # 移动端菜单、滚动高亮、淡入动画
-├── assets/             # 占位图片（替换为你的真实图片）
-└── .gitignore
-```
+## 作品集
+
+共 22 项作品。进入[作品集](https://liangle0709le.github.io/personal-website/#projects)后，可以按「3D可视化项目」「专利项目」「程序化视频」筛选。下方链接可直接打开交互模型或播放视频。
+
+### 温室 3D 可视化 · 10 项
+
+[![全椒基地智能玻璃温室](assets/greenhouses/quanjiao.jpg)](https://liangle0709le.github.io/quanjiao-greenhouse/)
+
+| 01 – 05 | 06 – 10 |
+| --- | --- |
+| [全椒基地 1536㎡ 智能玻璃温室](https://liangle0709le.github.io/quanjiao-greenhouse/) | [8430 双层充气连栋薄膜温室](https://liangle0709le.github.io/multispan-film-greenhouse-teardown/) |
+| [抗台风伸缩避雨棚](https://liangle0709le.github.io/retractable-greenhouse-teardown/) | [PC 阳光板宽跨连栋温室](https://liangle0709le.github.io/pc-sheet-greenhouse-teardown/) |
+| [八连跨 Venlo 智能玻璃温室](https://liangle0709le.github.io/glass-greenhouse-teardown/) | [热带锯齿形连栋温室](https://liangle0709le.github.io/sawtooth-greenhouse-teardown/) |
+| [西北节能型日光温室](https://liangle0709le.github.io/solar-greenhouse-teardown/) | [农光互补光伏温室](https://liangle0709le.github.io/photovoltaic-greenhouse-teardown/) |
+| [单栋装配式塑料拱棚](https://liangle0709le.github.io/plastic-arch-greenhouse-teardown/) | [仿生鸟巢球形温室](https://liangle0709le.github.io/geodesic-dome-greenhouse-teardown/) |
+
+### 专利项目 · 1 项
+
+**[叶菜立体闭环栽培生产系统](https://liangle0709le.github.io/leafy-veg-closed-loop-teardown/)**（发明专利申请公布号 CN 121587206 A）
+
+沿着「口」字形闭环产线，查看栽培板如何上架、流转和采收。交互演示可拆解龙门双机械手，观察两套机构如何配合完成顶升和取板。
+
+### 程序化视频 · 11 部
+
+| 作品 | 时长 | 内容 |
+| --- | ---: | --- |
+| [归田](https://liangle0709le.github.io/personal-website/assets/videos/guitian.mp4) | 00:48 | 一粒稻谷穿过古籍与田野，串起南农的百年校史。 |
+| [未来吃什么](https://liangle0709le.github.io/personal-website/assets/videos/future.mp4) | 00:30 | 从麦田到实验室，用实拍镜头介绍食品科学与工程。 |
+| [从一颗细胞到 2000 升](https://liangle0709le.github.io/personal-website/assets/videos/cell.mp4) | 00:30 | 用动态数字和细胞图解呈现细胞培养肉的规模化生产。 |
+| [食品大战僵尸](https://liangle0709le.github.io/personal-website/assets/videos/food.mp4) | 00:30 | 把食品科技学院的专业介绍做成一场闯关动画。 |
+| [一页田野](https://liangle0709le.github.io/personal-website/assets/videos/page.mp4) | 00:30 | 翻开《新农科学术英语综合教程》，从目录走进书页里的田野。 |
+| [一叶之间](https://liangle0709le.github.io/personal-website/assets/videos/leaf.mp4) | 01:30 | 从历史影像到科研现场，回顾南京农业大学植物保护学院的发展。 |
+| [NAUers 的百变风格](https://liangle0709le.github.io/personal-website/assets/videos/nauers.mp4) | 00:14 | 双人并肩奔跑，在不同画风中演绎「诚朴勤仁」。 |
+| [万物有理](https://liangle0709le.github.io/personal-website/assets/videos/science.mp4) | 00:30 | 从棱镜分光到科研论文，走进南京农业大学理学院。 |
+| [南京农业大学校歌](https://liangle0709le.github.io/personal-website/assets/videos/anthem.mp4) | 00:59 | 以钟山、校园与稻田的插画演绎校歌第二段至尾声。 |
+| [从一粒种子到一个世界](https://liangle0709le.github.io/personal-website/assets/videos/seed.mp4) | 00:30 | 从种子萌发开始，介绍《新农科学术英语综合教程》。 |
+| [Field](https://liangle0709le.github.io/personal-website/assets/videos/field.mp4) | 00:30 | 用课堂、演讲和田野镜头介绍南京农业大学外国语学院。 |
 
 ## 本地预览
 
-在项目根目录执行：
+主页使用 HTML、CSS 和原生 JavaScript，无需安装前端依赖或执行构建。在仓库根目录用 Python 3 启动静态服务器。
 
 ```bash
-python3 -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-然后浏览器打开 http://localhost:8000 。
+打开 [本地主页](http://127.0.0.1:8000/) 即可预览。视频文件随仓库提供，温室和专利模型由独立站点托管，预览模型时需要联网。
 
-## 替换内容清单（把占位文字换成你自己的）
+## 代码与资源
 
-页面里所有需要替换的地方都用 `【占位：…】` 标出，搜索即可定位。
+| 路径 | 用途 |
+| --- | --- |
+| [index.html](index.html) | 个人简介、作品卡片、经历、荣誉及联系方式 |
+| [css/style.css](css/style.css) | 主题色、响应式布局、卡片与弹窗样式 |
+| [js/main.js](js/main.js) | 导航、分类筛选、3D 预览和视频播放 |
+| [js/particle-bg.js](js/particle-bg.js) | 用 Three.js 和 GLSL 实现首屏粒子星球与螺旋变换 |
+| [js/hero-bot.js](js/hero-bot.js) | 跟随光标的 3D 机械助手 |
+| [assets/greenhouses/](assets/greenhouses/) | 温室与专利项目封面 |
+| [assets/videos/](assets/videos/) | MP4 视频及同名 JPG 封面 |
 
-1. **通用**
-   - `index.html` 里所有 `【占位：你的姓名】`、`【姓名】` → 你的名字
-   - `<title>` 与 `meta description` → 你的名字与简介
-   - 联系方式里的邮箱 / GitHub 用户名 / 微信
+## 新增视频
 
-2. **头像与作品图**
-   - 把 `assets/avatar.svg`、`project-zcx.svg`、`project-gh.svg`、`project-research.svg`
-     替换成你的真实图片（保持同名，或改 `index.html` 里对应的 `src`）。
-   - 支持 jpg / png / webp，建议图片宽度 ≥ 800px。
+1. 将成片和封面放入 `assets/videos/`，例如 `field.mp4` 和 `field.jpg`。建议使用 H.264 视频和 AAC 音频。
+2. 在 `index.html` 的 `#projects` 中复制一张 `data-cat="video"` 卡片，更新编号、标题、简介、时长、封面、播放链接及无障碍标签。保留封面和播放按钮上的 `data-film`，播放器会在点击时加载视频。
+3. 同步更新首屏作品总数、「全部」和「程序化视频」的计数，以及本页作品表。
+4. 本地检查分类筛选、弹窗播放、新窗口打开和关闭后停止播放。
 
-3. **各区块**
-   - 关于我：修改 `#about` 下的三段简介
-   - 教育背景：复制 `#education` 里的 `.edu-item` 可增加条目
-   - 作品集：修改 `#projects` 里卡片的标题 / 描述 / 标签 / 链接
-   - 项目经历：修改 `#experience` 里时间线的角色 / 时间 / 描述（可复制 `.timeline__item` 增加）
-   - 技能：修改 `#skills` 里的标签
+## 发布
 
-4. **换主题色**
-   - 打开 `css/style.css`，修改 `:root` 里的 `--primary` / `--primary-dark` / `--accent` 等变量即可。
-
-## 部署到 GitHub Pages
-
-> 本机未安装 `gh` CLI，以下用网页 + git 命令行方式。需要先有 GitHub 账号。
-
-1. **配置 git 身份（首次）**
-   ```bash
-   git config --global user.name "你的名字"
-   git config --global user.email "你的GitHub邮箱"
-   ```
-
-2. **在 github.com 新建仓库**
-   - 仓库名可设为 `personal-website`，或 `<你的用户名>.github.io`（后者会成为用户页 `https://<你的用户名>.github.io/`）。
-
-3. **本地提交并推送**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial personal website"
-   git branch -M main
-   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-   git push -u origin main
-   ```
-   > 首次推送若要求登录：使用你的 GitHub 用户名，密码处填写 **Personal Access Token**（不是账号密码）。
-   > 可在 GitHub → Settings → Developer settings → Personal access tokens 生成，勾选 `repo` 权限。
-
-4. **开启 GitHub Pages**
-   - 进入仓库 **Settings → Pages**，Source 选择 `main` 分支、`/(root)`，点击 Save。
-   - 等待 1–2 分钟，访问 `https://<你的用户名>.github.io/<仓库名>/` 即可。
-
-5. **之后更新内容**
-   ```bash
-   git add . && git commit -m "更新内容" && git push
-   ```
+GitHub Pages 从 `main` 分支的仓库根目录发布。推送后可在 [Actions](https://github.com/liangle0709le/personal-website/actions) 查看部署状态，完成后打开[线上作品集](https://liangle0709le.github.io/personal-website/#projects)核对更新。
