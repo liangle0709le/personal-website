@@ -37,24 +37,26 @@ const revealObserver = new IntersectionObserver((entries) => {
 revealEls.forEach((el) => revealObserver.observe(el));
 
 // ===== 导航高亮当前区块 =====
-const sections = ['about', 'education', 'projects', 'experience', 'honors', 'leadership', 'skills', 'contact']
-  .map((id) => document.getElementById(id))
-  .filter(Boolean);
-const linkMap = {};
-navLinks.querySelectorAll('a').forEach((a) => {
-  const id = a.getAttribute('href').slice(1);
-  linkMap[id] = a;
-});
-const navObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      Object.values(linkMap).forEach((l) => l.classList.remove('active'));
-      const active = linkMap[entry.target.id];
-      if (active) active.classList.add('active');
-    }
+const sectionLinks = [...navLinks.querySelectorAll('a[href^="#"]')]
+  .map(link => ({ link, section: document.querySelector(link.hash) }))
+  .filter(item => item.section);
+
+function highlightSection() {
+  const marker = nav.offsetHeight + 48;
+  const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = atBottom ? sectionLinks.at(-1)
+    : sectionLinks.filter(item => item.section.getBoundingClientRect().top <= marker).pop();
+  sectionLinks.forEach(item => {
+    const active = item === current;
+    if (active === item.link.classList.contains('active')) return;
+    item.link.classList.toggle('active', active);
+    if (active) item.link.setAttribute('aria-current', 'location');
+    else item.link.removeAttribute('aria-current');
   });
-}, { rootMargin: '-45% 0px -50% 0px' });
-sections.forEach((s) => navObserver.observe(s));
+}
+window.addEventListener('scroll', highlightSection, { passive: true });
+window.addEventListener('resize', highlightSection);
+highlightSection();
 
 // ===== 页脚年份 =====
 const yearEl = document.getElementById('year');

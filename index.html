@@ -19,7 +19,7 @@
     }
   </script>
   <style>html.opening::before{content:"梁家浩";display:grid;place-items:center;font-size:6vmin;font-weight:bold;position:fixed;inset:0;z-index:300;background:#f7f8f3;pointer-events:none}</style>
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body>
   <dialog id="intro" autofocus aria-label="作品集开场">
@@ -41,7 +41,6 @@
       <nav class="nav__links" id="navLinks">
         <a href="#projects">作品集</a>
         <a href="#about">关于我</a>
-        <a href="#education">教育背景</a>
         <a href="#experience">项目经历</a>
         <a href="#honors">个人荣誉</a>
         <a href="#leadership">任职经历</a>
@@ -555,7 +554,8 @@
       </div>
     </section>
 
-    <!-- 关于我 -->
+    <!-- 保留旧版教育背景的分享链接 -->
+    <div id="education" aria-hidden="true"></div>
     <section id="about" class="section">
       <div class="container">
         <h2 class="section__title reveal">
@@ -564,33 +564,18 @@
         </h2>
         <div class="about reveal">
           <img src="assets/avatar.jpg" alt="梁家浩" class="portrait" loading="lazy" />
-          <div class="about__card">
-            <div class="about__card-row"><span>学校</span><strong>南京农业大学</strong></div>
-            <div class="about__card-row"><span>专业</span><strong>设施农业科学与工程</strong></div>
-            <div class="about__card-row"><span>年级</span><strong>本科在读</strong></div>
-            <div class="about__card-row"><span>身份</span><strong>中国机械工程协会会员</strong></div>
+          <div class="profile">
+            <div class="profile__heading">
+              <h3>南京农业大学</h3>
+              <span><time datetime="2024-09">2024.09</time> – 至今</span>
+            </div>
+            <p>设施农业科学与工程 · 本科在读</p>
+            <dl>
+              <div><dt>主修课程</dt><dd>工程制图、工程力学、农业设施环境工程学、农业设施设计</dd></div>
+              <div><dt>会员身份</dt><dd>中国机械工程协会会员</dd></div>
+            </dl>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 教育背景 -->
-    <section id="education" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title reveal">
-          <span class="section__no">03 / EDUCATION</span>
-          <span class="section__cn">教育背景</span>
-        </h2>
-        <ul class="edu-list">
-          <li class="edu-item reveal">
-            <div class="edu-item__time">2024.09 – 至今</div>
-            <div class="edu-item__body">
-              <h3>南京农业大学</h3>
-              <p>设施农业科学与工程 · 本科</p>
-              <p class="edu-item__note">主修课程：工程制图、工程力学、农业设施环境工程学、农业设施设计。</p>
-            </div>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -598,7 +583,7 @@
     <section id="experience" class="section section--alt">
       <div class="container">
         <h2 class="section__title reveal">
-          <span class="section__no">04 / EXPERIENCE</span>
+          <span class="section__no">03 / EXPERIENCE</span>
           <span class="section__cn">项目经历</span>
         </h2>
         <ul class="timeline">
@@ -634,7 +619,7 @@
     <section id="honors" class="section">
       <div class="container">
         <h2 class="section__title reveal">
-          <span class="section__no">05 / HONORS</span>
+          <span class="section__no">04 / HONORS</span>
           <span class="section__cn">个人荣誉</span>
         </h2>
         <div class="honors">
@@ -678,7 +663,7 @@
     <section id="leadership" class="section section--alt">
       <div class="container">
         <h2 class="section__title reveal">
-          <span class="section__no">06 / LEADERSHIP</span>
+          <span class="section__no">05 / LEADERSHIP</span>
           <span class="section__cn">任职经历</span>
         </h2>
         <ul class="timeline">
@@ -721,7 +706,7 @@
     <section id="skills" class="section">
       <div class="container">
         <h2 class="section__title reveal">
-          <span class="section__no">07 / SKILLS</span>
+          <span class="section__no">06 / SKILLS</span>
           <span class="section__cn">技能</span>
         </h2>
         <div class="skill-grid reveal">
@@ -758,7 +743,7 @@
     <section id="contact" class="section section--alt">
       <div class="container">
         <h2 class="section__title reveal">
-          <span class="section__no">08 / CONTACT</span>
+          <span class="section__no">07 / CONTACT</span>
           <span class="section__cn">联系我</span>
         </h2>
         <div class="contact reveal">
@@ -814,7 +799,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
   <script defer src="js/pointer.js"></script>
 </body>
 </html>

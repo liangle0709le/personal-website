@@ -1,7 +1,7 @@
 /* Editorial portfolio */
 :root{--paper:#f7f8f3;--ink:#171b17;--leaf:#307549;--line:#d5d9cf;--primary:#c0ed99;--border:#454a43;--radius:10px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
 body{background:var(--paper);color:var(--ink);font:16px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif}
 a,button{color:inherit;text-decoration:none;transition:color .2s,background .2s,border-color .2s}
 button{font:inherit;background:none;border:none;cursor:pointer}
@@ -91,14 +91,21 @@ summary{cursor:pointer;color:var(--primary)}
 .card[data-cat=video] .card__btn--ghost{border:0;padding:4px}
 
 
-.about,.edu-item,.timeline__item,.honor-group{display:grid;grid-template-columns:27% 1fr;gap:4%}
+.about,.timeline__item,.honor-group{display:grid;grid-template-columns:27% 1fr;gap:4%}
 .about{align-items:center}
+.profile__heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 20px}
+.profile__heading h3{font-size:clamp(26px,2.6vw,44px)}
+.profile__heading span{font:15px/1.6 Consolas,monospace;color:var(--leaf)}
+.profile p{margin:6px 0 26px;font-size:clamp(17px,1.4vw,24px)}
+.profile dl>div{display:grid;grid-template-columns:6em 1fr;gap:12px;border-top:1px solid var(--line);padding:16px 0}
+.profile dt{color:var(--leaf)}
+.profile dd{line-height:1.8}
 .portrait{max-height:320px;object-fit:contain;object-position:left}
-.about__card-row,.honor-list li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
-#education,#honors,#skills{background:#eef1e9}
+.honor-list li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
+#about,#honors,#skills{background:#eef1e9}
 h3{font-size:clamp(20px,1.8vw,32px);line-height:1.45}
-.edu-item__body p,.timeline__body p,.timeline__points{margin-top:12px;line-height:1.95;color:#444e45}
-.timeline__time,.edu-item__time,.timeline__body .timeline__role,.honor-group__title{color:var(--leaf)}
+.timeline__body p,.timeline__points{margin-top:12px;line-height:1.95;color:#444e45}
+.timeline__time,.timeline__body .timeline__role,.honor-group__title{color:var(--leaf)}
 .timeline__item,.honor-group{border-top:1px solid var(--line);padding:32px 0}
 .timeline__points{list-style:disc;padding-left:20px}
 .honor-award{flex-shrink:0;color:var(--leaf);font-weight:600}
@@ -166,6 +173,7 @@ body:has(#filmDialog[open]) { overflow: hidden; }
  .hero__tagline{font-size:14px}
 }
 @media(max-width:980px){
+ html{scroll-padding-top:66px}
  .nav__inner{height:66px}
  .nav__toggle{display:grid;gap:5px;padding:12px 0 12px 12px}
  .nav__toggle span{height:2px;width:24px;background:currentColor}
@@ -182,7 +190,7 @@ body:has(#filmDialog[open]) { overflow: hidden; }
 }
 @media(max-width:760px){
  .container{width:89%}
- .hero-grid,.cards,.edu-item,.timeline__item,.honor-group{grid-template-columns:100%;gap:20px}
+ .hero-grid,.cards,.timeline__item,.honor-group{grid-template-columns:100%;gap:20px}
  .hero-grid{padding:38px 0 22px;gap:28px}
  .hero__name{font-size:clamp(70px,19vw,105px);margin-top:15px}
  .roman{font-size:clamp(43px,11vw,66px)}
@@ -206,8 +214,10 @@ body:has(#filmDialog[open]) { overflow: hidden; }
  .card__sub{font-size:10px}
  .about{display:block}
  .portrait{max-height:230px;margin-bottom:22px}
- .about__card{margin-top:20px}
- .about__card-row,.honor-list li{font-size:14px}
+ .profile__heading{display:grid}
+ .profile dl>div{grid-template-columns:1fr;gap:4px;font-size:15px}
+ .profile p{margin-bottom:18px}
+ .honor-list li{font-size:14px}
  .honor-list li{gap:8px}
  .timeline__item,.honor-group{padding:22px 0}
  .skill-grid{grid-template-columns:1fr 1fr}
