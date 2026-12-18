@@ -132,3 +132,73 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
     });
   });
 })();
+
+// ---------- 5. 作品集分类筛选 ----------
+(function () {
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#projects .card[data-cat]');
+  if (!btns.length || !cards.length) return;
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach((card) => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.classList.toggle('is-hidden', !show);
+        if (show) card.classList.add('is-visible');
+      });
+    });
+  });
+})();
+
+// ---------- 6. 3D 交互预览弹窗 ----------
+(function () {
+  const modal = document.getElementById('previewModal');
+  const frame = document.getElementById('previewFrame');
+  const titleEl = document.getElementById('previewTitle');
+  const openEl = document.getElementById('previewOpen');
+  const closeBtn = document.getElementById('previewClose');
+  const loadingEl = document.getElementById('previewLoading');
+  if (!modal || !frame) return;
+
+  const openModal = (url, title) => {
+    titleEl.textContent = title + ' · 3D 交互式预览';
+    openEl.href = url;
+    if (loadingEl) loadingEl.style.display = 'grid';
+    frame.src = url;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    frame.src = 'about:blank';
+    document.body.style.overflow = '';
+  };
+
+  frame.addEventListener('load', () => {
+    if (loadingEl && frame.src !== 'about:blank') loadingEl.style.display = 'none';
+  });
+
+  document.querySelectorAll('[data-preview]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(el.dataset.preview, el.dataset.title || '温室模型');
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+})();
