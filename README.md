@@ -10,7 +10,7 @@
 
 ### 温室 3D 可视化 · 10 项
 
-[![全椒基地智能玻璃温室](assets/greenhouses/quanjiao.jpg)](https://liangle0709le.github.io/quanjiao-greenhouse/)
+[![全椒基地智能玻璃温室](assets/renders/quanjiao.jpg)](https://liangle0709le.github.io/quanjiao-greenhouse/)
 
 | 01 – 05 | 06 – 10 |
 | --- | --- |
@@ -49,6 +49,12 @@ python -m http.server 8000 --bind 127.0.0.1
 
 打开 [本地主页](http://127.0.0.1:8000/) 即可预览。视频文件随仓库提供，温室和专利模型由独立站点托管，预览模型时需要联网。
 
+## 页面交互
+
+首屏可切换智能玻璃温室概念图、机械助手和粒子星球。首图为 AI 生成的概念示意，实际工程模型可在作品集内打开。选择「项目详情与参数」可查看设计说明、规格和技术标签。
+
+桌面端将指针停在视频封面上可静音预览，点击可带声音播放。移动设备可直接点按播放。开启减少动态效果或节省流量模式时，页面会跳过悬停预览。
+
 ## 代码与资源
 
 | 路径 | 用途 |
@@ -56,9 +62,11 @@ python -m http.server 8000 --bind 127.0.0.1
 | [index.html](index.html) | 个人简介、作品卡片、经历、荣誉及联系方式 |
 | [css/style.css](css/style.css) | 主题色、响应式布局、卡片与弹窗样式 |
 | [js/main.js](js/main.js) | 导航、分类筛选、3D 预览和视频播放 |
+| [stage.html](stage.html) | 按需加载首屏交互场景 |
 | [js/particle-bg.js](js/particle-bg.js) | 用 Three.js 和 GLSL 实现首屏粒子星球与螺旋变换 |
 | [js/hero-bot.js](js/hero-bot.js) | 跟随光标的 3D 机械助手 |
-| [assets/greenhouses/](assets/greenhouses/) | 温室与专利项目封面 |
+| [assets/greenhouses/](assets/greenhouses/) | 展开详情后的交互界面截图 |
+| [assets/renders/](assets/renders/) | 温室与专利模型封面 |
 | [assets/videos/](assets/videos/) | MP4 视频及同名 JPG 封面 |
 
 ## 新增视频

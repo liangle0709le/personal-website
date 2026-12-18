@@ -13,7 +13,7 @@
   if (!canvas) return;
 
   // 小屏不加载，省流量也避免遮挡
-  if (window.matchMedia('(max-width: 900px)').matches) return;
+  if (window === window.top && window.matchMedia('(max-width: 900px)').matches) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let booted = false;

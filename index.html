@@ -3,33 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080d1a" />
+  <meta name="theme-color" content="#f7f8f3" />
   <title>梁家浩 · 个人主页</title>
   <meta name="description" content="南京农业大学设施农业科学与工程专业学生，擅长温室设计与 3D 建模，目标跨专业至机械工程。" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 <body>
-  <!-- 动态背景与特效层 -->
-  <canvas id="particleBg" class="particle-bg" aria-hidden="true"></canvas>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- 顶部导航 -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#hero" class="nav__logo">梁家浩</a>
+      <a href="#hero" class="nav__logo" aria-label="梁家浩 · 首页"><svg viewBox="0 0 42 34" aria-hidden="true"><path d="M1 29 15 5h7L8 29zm11 0L26 5h7L19 29zm11 0 9-15 9 15z"/></svg>LIANG JIAHAO</a>
       <button class="nav__toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav__links" id="navLinks">
+        <a href="#projects">作品集</a>
         <a href="#about">关于我</a>
         <a href="#education">教育背景</a>
-        <a href="#projects">作品集</a>
         <a href="#experience">项目经历</a>
         <a href="#honors">个人荣誉</a>
         <a href="#leadership">任职经历</a>
         <a href="#skills">技能</a>
-        <a href="#contact">联系我</a>
+        <a href="#contact">联系我 ↗</a>
       </nav>
     </div>
   </header>
@@ -37,67 +34,35 @@
   <main>
     <!-- Hero 顶部 -->
     <section id="hero" class="hero">
-      <canvas id="heroBot" class="hero-bot" aria-hidden="true"></canvas>
-      <div class="container hero__inner reveal">
-        <div class="avatar-ring">
-          <span class="avatar-ring__track"></span>
-          <img src="assets/avatar.jpg" alt="梁家浩" class="hero__avatar" />
+      <div class="container">
+        <div class="hero-grid">
+          <div class="identity">
+            <p class="school"><i></i> 南京农业大学　/　设施农业科学与工程</p>
+            <h1 class="hero__name">梁家浩<span>.</span></h1>
+            <p class="roman">Jiahao Liang</p>
+            <p class="hero__tagline">温室与机械设计 <b>·</b> 3D 建模 <b>·</b> 程序化影像</p>
+            <div class="hero__cta">
+              <a href="#projects" class="solid">查看作品 <span>↓</span></a>
+              <button id="watch"><span>▶</span> 播放短片</button>
+            </div>
+          </div>
+          <figure class="exhibit">
+            <div class="stage">
+              <img src="assets/venlo.webp" fetchpriority="high" width="1536" height="1024" alt="智能玻璃温室剖视概念图" />
+              <span class="ticks" aria-hidden="true"></span>
+            </div>
+            <figcaption>
+              <span id="figureLabel" aria-live="polite"><b>FIG. 01</b> 智能玻璃温室 · 概念图</span>
+              <button aria-label="上一幅">←</button><button aria-label="下一幅">→</button>
+            </figcaption>
+          </figure>
         </div>
-        <h1 class="hero__name">梁家浩</h1>
-        <p class="hero__tagline">设施农业科学与工程 · 温室与机械设计 · 3D 建模</p>
-        <p class="hero__intro">擅长温室效果图制作、3D机械建模、小游戏制作、AI视频制作</p>
-        <div class="hero__stats reveal">
+        <div class="hero__stats">
           <div class="stat"><span class="stat__num">19</span><span class="stat__label">作品项目</span></div>
           <div class="stat"><span class="stat__num">17</span><span class="stat__label">项荣誉</span></div>
           <div class="stat"><span class="stat__num">3</span><span class="stat__label">段学生任职</span></div>
           <div class="stat"><span class="stat__num">1</span><span class="stat__label">项国家专利</span></div>
         </div>
-        <div class="hero__cta">
-          <a href="#projects" class="btn btn--primary">查看作品</a>
-          <a href="#contact" class="btn btn--ghost">联系我</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 关于我 -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2 class="section__title reveal">
-          <span class="section__no">01 / ABOUT ME</span>
-          <span class="section__cn">关于我</span>
-        </h2>
-        <div class="about reveal">
-          <div class="about__text">
-            <p>中国机械工程协会会员</p>
-            <p>擅长温室设计，建筑施工图绘制，3D 建筑效果图制作，3D 机械零件制作</p>
-          </div>
-          <div class="about__card">
-            <div class="about__card-row"><span>学校</span><strong>南京农业大学</strong></div>
-            <div class="about__card-row"><span>专业</span><strong>设施农业科学与工程</strong></div>
-            <div class="about__card-row"><span>年级</span><strong>本科在读</strong></div>
-            <div class="about__card-row"><span>身份</span><strong>中国机械工程协会会员</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 教育背景 -->
-    <section id="education" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title reveal">
-          <span class="section__no">02 / EDUCATION</span>
-          <span class="section__cn">教育背景</span>
-        </h2>
-        <ul class="edu-list">
-          <li class="edu-item reveal">
-            <div class="edu-item__time">2024.09 – 至今</div>
-            <div class="edu-item__body">
-              <h3>南京农业大学</h3>
-              <p>设施农业科学与工程 · 本科</p>
-              <p class="edu-item__note">主修课程：工程制图、工程力学、农业设施环境工程学、农业设施设计。</p>
-            </div>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -105,7 +70,7 @@
     <section id="projects" class="section">
       <div class="container">
         <h2 class="section__title reveal">
-          <span class="section__no">03 / PORTFOLIO</span>
+          <span class="section__no">01 / PORTFOLIO</span>
           <span class="section__cn">作品集</span>
         </h2>
         <div class="portfolio-bar reveal">
@@ -122,7 +87,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/quanjiao-greenhouse/" class="card__media" data-preview="https://liangle0709le.github.io/quanjiao-greenhouse/" data-title="全椒基地 1536㎡ 智能玻璃温室">
               <span class="card__badge">01 · 3D可视化项目</span>
-              <img src="assets/greenhouses/quanjiao.jpg" alt="全椒基地 1536㎡ 智能玻璃温室 3D 交互拆解参考图" class="card__img" />
+              <img src="assets/renders/quanjiao.jpg" data-reference="assets/greenhouses/quanjiao.jpg" loading="lazy" alt="全椒基地 1536㎡ 智能玻璃温室 3D 交互拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -151,7 +116,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/retractable-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/retractable-greenhouse-teardown/" data-title="抗台风伸缩避雨棚">
               <span class="card__badge">02 · 3D可视化项目</span>
-              <img src="assets/greenhouses/retractable.jpg" alt="抗台风伸缩避雨棚 3D 交互方案参考图" class="card__img" />
+              <img src="assets/renders/retractable.jpg" data-reference="assets/greenhouses/retractable.jpg" loading="lazy" alt="抗台风伸缩避雨棚 3D 交互方案参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -180,7 +145,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/glass-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/glass-greenhouse-teardown/" data-title="八连跨 Venlo 智能玻璃温室">
               <span class="card__badge">03 · 3D可视化项目</span>
-              <img src="assets/greenhouses/glass.jpg" alt="八连跨 Venlo 智能玻璃温室 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/glass.jpg" data-reference="assets/greenhouses/glass.jpg" loading="lazy" alt="八连跨 Venlo 智能玻璃温室 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -209,7 +174,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/solar-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/solar-greenhouse-teardown/" data-title="西北节能型日光温室">
               <span class="card__badge">04 · 3D可视化项目</span>
-              <img src="assets/greenhouses/solar.jpg" alt="西北节能型日光温室 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/solar.jpg" data-reference="assets/greenhouses/solar.jpg" loading="lazy" alt="西北节能型日光温室 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -238,7 +203,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/plastic-arch-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/plastic-arch-greenhouse-teardown/" data-title="单栋装配式塑料拱棚">
               <span class="card__badge">05 · 3D可视化项目</span>
-              <img src="assets/greenhouses/plastic-arch.jpg" alt="单栋装配式塑料拱棚 GP-C1036 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/plastic-arch.jpg" data-reference="assets/greenhouses/plastic-arch.jpg" loading="lazy" alt="单栋装配式塑料拱棚 GP-C1036 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -267,7 +232,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/multispan-film-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/multispan-film-greenhouse-teardown/" data-title="8430 双层充气连栋薄膜温室">
               <span class="card__badge">06 · 3D可视化项目</span>
-              <img src="assets/greenhouses/multispan-film.jpg" alt="8430 双层充气连栋薄膜温室 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/multispan-film.jpg" data-reference="assets/greenhouses/multispan-film.jpg" loading="lazy" alt="8430 双层充气连栋薄膜温室 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -296,7 +261,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/pc-sheet-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/pc-sheet-greenhouse-teardown/" data-title="PC 阳光板宽跨连栋温室">
               <span class="card__badge">07 · 3D可视化项目</span>
-              <img src="assets/greenhouses/pc-sheet.jpg" alt="PC 阳光板宽跨连栋温室 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/pc-sheet.jpg" data-reference="assets/greenhouses/pc-sheet.jpg" loading="lazy" alt="PC 阳光板宽跨连栋温室 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -325,7 +290,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/sawtooth-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/sawtooth-greenhouse-teardown/" data-title="热带锯齿形连栋温室">
               <span class="card__badge">08 · 3D可视化项目</span>
-              <img src="assets/greenhouses/sawtooth.jpg" alt="热带锯齿形连栋温室 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/sawtooth.jpg" data-reference="assets/greenhouses/sawtooth.jpg" loading="lazy" alt="热带锯齿形连栋温室 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -354,7 +319,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/photovoltaic-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/photovoltaic-greenhouse-teardown/" data-title="农光互补光伏温室">
               <span class="card__badge">09 · 3D可视化项目</span>
-              <img src="assets/greenhouses/photovoltaic.jpg" alt="农光互补光伏温室 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/photovoltaic.jpg" data-reference="assets/greenhouses/photovoltaic.jpg" loading="lazy" alt="农光互补光伏温室 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -383,7 +348,7 @@
           <article class="card reveal" data-cat="viz">
             <a href="https://liangle0709le.github.io/geodesic-dome-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/geodesic-dome-greenhouse-teardown/" data-title="仿生鸟巢球形温室">
               <span class="card__badge">10 · 3D可视化项目</span>
-              <img src="assets/greenhouses/geodesic-dome.jpg" alt="仿生鸟巢球形温室 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/geodesic-dome.jpg" data-reference="assets/greenhouses/geodesic-dome.jpg" loading="lazy" alt="仿生鸟巢球形温室 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -412,7 +377,7 @@
           <article class="card reveal" data-cat="patent">
             <a href="https://liangle0709le.github.io/leafy-veg-closed-loop-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/leafy-veg-closed-loop-teardown/" data-title="叶菜立体闭环栽培生产系统">
               <span class="card__badge">11 · 专利项目</span>
-              <img src="assets/greenhouses/leafy-veg.jpg" alt="定植-栽培-采收一体叶菜立体闭环栽培生产系统专利 3D 拆解参考图" class="card__img" loading="lazy" />
+              <img src="assets/renders/leafy-veg.jpg" data-reference="assets/greenhouses/leafy-veg.jpg" loading="lazy" alt="定植-栽培-采收一体叶菜立体闭环栽培生产系统专利 3D 拆解参考图" class="card__img" />
               <span class="card__play"><span>点击预览 3D 交互</span></span>
             </a>
             <div class="card__body">
@@ -567,6 +532,50 @@
           </article>
 
         </div>
+      </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section__title reveal">
+          <span class="section__no">02 / ABOUT ME</span>
+          <span class="section__cn">关于我</span>
+        </h2>
+        <div class="about reveal">
+          <img src="assets/avatar.jpg" alt="梁家浩" class="portrait" loading="lazy" />
+          <div class="about__text">
+            <p>擅长温室效果图制作、3D机械建模、小游戏制作、AI视频制作</p>
+            <p>中国机械工程协会会员</p>
+            <p>擅长温室设计，建筑施工图绘制，3D 建筑效果图制作，3D 机械零件制作</p>
+          </div>
+          <div class="about__card">
+            <div class="about__card-row"><span>学校</span><strong>南京农业大学</strong></div>
+            <div class="about__card-row"><span>专业</span><strong>设施农业科学与工程</strong></div>
+            <div class="about__card-row"><span>年级</span><strong>本科在读</strong></div>
+            <div class="about__card-row"><span>身份</span><strong>中国机械工程协会会员</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section id="education" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title reveal">
+          <span class="section__no">03 / EDUCATION</span>
+          <span class="section__cn">教育背景</span>
+        </h2>
+        <ul class="edu-list">
+          <li class="edu-item reveal">
+            <div class="edu-item__time">2024.09 – 至今</div>
+            <div class="edu-item__body">
+              <h3>南京农业大学</h3>
+              <p>设施农业科学与工程 · 本科</p>
+              <p class="edu-item__note">主修课程：工程制图、工程力学、农业设施环境工程学、农业设施设计。</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -790,8 +799,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
-  <script type="module" src="js/particle-bg.js"></script>
-  <script type="module" src="js/hero-bot.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.02 });
 revealEls.forEach((el) => revealObserver.observe(el));
 
 // ===== 导航高亮当前区块 =====
@@ -65,40 +65,6 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
    ============================================================ */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- 1. 鼠标跟随光晕 ----------
-(function () {
-  const glow = document.getElementById('cursorGlow');
-  if (!glow || window.matchMedia('(pointer: coarse)').matches) return;
-  let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
-  let cx = tx, cy = ty;
-  window.addEventListener('mousemove', (e) => {
-    tx = e.clientX; ty = e.clientY;
-    glow.style.opacity = '1';
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
-  const follow = () => {
-    cx += (tx - cx) * 0.12;
-    cy += (ty - cy) * 0.12;
-    glow.style.transform = `translate(${cx}px, ${cy}px)`;
-    requestAnimationFrame(follow);
-  };
-  if (!reduceMotion) follow();
-})();
-
-// ---------- 2. 打字机标语 ----------
-(function () {
-  const el = document.querySelector('.hero__tagline');
-  if (!el || reduceMotion) return;
-  const text = el.textContent.trim();
-  el.textContent = '';
-  el.classList.add('typing');
-  let i = 0;
-  const timer = setInterval(() => {
-    el.textContent = text.slice(0, ++i);
-    if (i >= text.length) clearInterval(timer);
-  }, 75);
-})();
-
 // ---------- 3. 滚动进度条（并入已有 onScroll） ----------
 const progressBar = document.getElementById('scrollProgress');
 const toTop = document.getElementById('toTop');
@@ -114,24 +80,6 @@ const onScrollFx = () => {
 window.addEventListener('scroll', onScrollFx, { passive: true });
 onScrollFx();
 if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
-
-// ---------- 4. 卡片 3D 倾斜跟随鼠标 ----------
-(function () {
-  if (reduceMotion || window.matchMedia('(pointer: coarse)').matches) return;
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
-      card.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg');
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    });
-  });
-})();
 
 // ---------- 5. 作品集分类筛选 ----------
 (function () {
@@ -232,3 +180,77 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
     player.load();
   });
 })();
+
+// 首页展台。切换时移除旧场景，让浏览器释放 WebGL 上下文。
+const stage = document.querySelector('.stage');
+const label = document.querySelector('#figureLabel');
+const captions = ['智能玻璃温室 · 概念图','机械助手 · 交互模型','粒子星球 · 动态实验'];
+let current = 0;
+document.querySelectorAll('figcaption button').forEach((button, i) => {
+  button.addEventListener('click', () => {
+    current = (current + (i ? 1 : -1) + captions.length) % captions.length;
+    stage.querySelector('iframe')?.remove();
+    stage.querySelector('img').hidden = !!current;
+    label.innerHTML = '<b>FIG. 0' + (current + 1) + '</b> ' + captions[current];
+    if (!current) return;
+    const frame = document.createElement('iframe');
+    frame.title = captions[current];
+    frame.src = 'stage.html?' + (current === 1 ? 'bot' : 'particles');
+    stage.append(frame);
+  });
+});
+document.querySelector('#watch').onclick = () => {
+  document.querySelector('.card[data-cat="video"] [data-film]')?.click();
+};
+
+// 保持原作品卡片的 HTML 结构，按需展开工程资料。
+document.querySelectorAll('.card__specs').forEach(specs => {
+  const body = specs.parentElement;
+  const details = document.createElement('details');
+  details.className = 'card__details';
+  details.innerHTML = '<summary>项目详情与参数</summary>';
+  body.querySelector('.card__sub').before(details);
+  const cover = body.closest('.card').querySelector('[data-reference]');
+  if (cover) {
+    const reference = new Image();
+    reference.loading = 'lazy';
+    reference.alt = cover.alt;
+    details.addEventListener('toggle', () => {
+      if (details.open && !reference.hasAttribute('src')) reference.src = cover.dataset.reference;
+    });
+    details.append(reference);
+  }
+  body.querySelectorAll('.card__sub,.card__desc,.card__specs,.card__tags').forEach(el => details.append(el));
+});
+
+// 视频封面延迟静音预览。移动设备和节省流量模式只显示静态封面。
+if (!reduceMotion && matchMedia('(hover:hover)').matches && !navigator.connection?.saveData) {
+  document.querySelectorAll('.card__media[data-film]').forEach(link => {
+    let timer, clip;
+    function clear() {
+      clearTimeout(timer);
+      if (!clip) return;
+      clip.pause();
+      clip.removeAttribute('src');
+      clip.load();
+      clip.remove();
+      clip = null;
+    }
+    link.addEventListener('pointerenter', () => {
+      timer = setTimeout(() => {
+        clip = document.createElement('video');
+        clip.className = 'clip';
+        clip.muted = clip.playsInline = clip.loop = true;
+        clip.poster = link.querySelector('img').src;
+        clip.src = link.href;
+        link.append(clip);
+        clip.play().catch(() => {});
+      }, 420);
+    });
+    link.addEventListener('pointerleave', clear);
+    link.addEventListener('click', clear);
+  });
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) navToggle.click();
+});

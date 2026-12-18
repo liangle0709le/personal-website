@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>交互展台</title>
+<style>
+body{margin:0;background:#131c18;color:white;font:14px sans-serif}
+canvas{display:block;width:100vw;height:100vh}
+p{position:absolute;inset:44% 0 auto;text-align:center}
+.is-ready+p{display:none}
+</style>
+<canvas></canvas><p>正在加载交互模型…</p>
+<script type="module">
+const bot = location.search === '?bot';
+const canvas = document.querySelector('canvas');
+canvas.id = bot ? 'heroBot' : 'particleBg';
+setTimeout(() => {
+  if (!canvas.classList.contains('is-ready')) document.querySelector('p').textContent = '交互模型暂不可用，请检查 WebGL 支持。';
+}, 7000);
+import(bot ? './js/hero-bot.js' : './js/particle-bg.js');
+</script>
+</html>
