@@ -6,9 +6,29 @@
   <meta name="theme-color" content="#f7f8f3" />
   <title>梁家浩 · 个人主页</title>
   <meta name="description" content="南京农业大学设施农业科学与工程专业学生，擅长温室设计与 3D 建模，目标跨专业至机械工程。" />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="icon" href="assets/mark.svg" />
+  <script>
+    if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
+        && !navigator.connection?.saveData && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+      document.documentElement.classList.add('opening');
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => document.documentElement.classList.remove('opening'), 1400);
+      });
+      const reelImage = new Image();
+      reelImage.src = 'assets/reel.webp';
+    }
+  </script>
+  <style>html.opening::before{content:"梁家浩";display:grid;place-items:center;font-size:6vmin;font-weight:bold;position:fixed;inset:0;z-index:300;background:#f7f8f3;pointer-events:none}</style>
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
+  <dialog id="intro" autofocus aria-label="作品集开场">
+    <div class="reel" aria-hidden="true"></div>
+    <div class="signature" aria-hidden="true">梁家浩<i>.</i><small>Jiahao Liang</small></div>
+    <button type="button" aria-label="跳过开场">跳过 <span>↗</span></button>
+  </dialog>
+
+  <script async src="js/intro.js"></script>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- 顶部导航 -->
@@ -545,9 +565,8 @@
         <div class="about reveal">
           <img src="assets/avatar.jpg" alt="梁家浩" class="portrait" loading="lazy" />
           <div class="about__text">
-            <p>擅长温室效果图制作、3D机械建模、小游戏制作、AI视频制作</p>
-            <p>中国机械工程协会会员</p>
-            <p>擅长温室设计，建筑施工图绘制，3D 建筑效果图制作，3D 机械零件制作</p>
+            <p>我设计温室、绘制建筑施工图，也用三维建模制作建筑效果图，演示机械零件如何配合运转。</p>
+            <p>设计之外，我也开发小游戏，用代码和 AI 制作短片。</p>
           </div>
           <div class="about__card">
             <div class="about__card-row"><span>学校</span><strong>南京农业大学</strong></div>
@@ -800,5 +819,6 @@
   </footer>
 
   <script src="js/main.js?v=2"></script>
+  <script defer src="js/pointer.js"></script>
 </body>
 </html>

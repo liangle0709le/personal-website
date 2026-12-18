@@ -229,3 +229,58 @@ body:has(#filmDialog[open]) { overflow: hidden; }
 
 .stage img[hidden]{display:none}
 .card__details img{margin:14px 0}
+
+/* 作品转轮：十二帧共用一张缩略图，按圆柱表面排列。 */
+#intro{
+  --radius-reel:min(32vmin,340px);
+  position:fixed;inset:0;margin:auto;width:100%;height:100%;max-width:none;max-height:none;
+  border:0;overflow:hidden;background:radial-gradient(ellipse,#fff 0%,var(--paper) 56%,#e7ece3);
+  color:var(--ink);perspective:calc(var(--radius-reel) * 6.5);
+}
+#intro[open]{display:grid;place-items:center}
+#intro::backdrop{background:transparent}
+html:has(#intro[open]){overflow:hidden}
+#intro button{
+  position:absolute;right:5.5%;bottom:6%;display:flex;gap:14px;align-items:center;
+  padding:8px 18px;border:1px solid #96a597;border-radius:40px;font-size:13px;
+}
+#intro button:hover{background:var(--ink);color:white}
+#intro button:focus:not(:focus-visible){outline:none}
+.signature{position:absolute;font-weight:800;letter-spacing:.04em;text-align:center;font-size:min(6.3vmin,66px);line-height:1.1}
+.signature i{color:var(--leaf);font-style:normal}
+.signature small{display:block;color:var(--leaf);font:italic .57em/1.55 Georgia,serif;letter-spacing:-.025em}
+.reel{position:absolute;width:0;height:0;transform-style:preserve-3d;opacity:0}
+.reel span{
+  position:absolute;width:calc(var(--radius-reel) * .79);aspect-ratio:16/9;
+  left:calc(var(--radius-reel) * -.395);top:calc(var(--radius-reel) * -.2222);
+  background:url('../assets/reel.webp') no-repeat;background-size:400% 300%;
+  border-radius:2%;box-shadow:0 3px 10px #1b40221c;
+}
+#intro.ready .reel{opacity:1;animation:turn-reel 2.65s both}
+#intro.ready .signature{animation:sign-off 2.65s both}
+#intro.ready{animation:reveal-home 2.65s both}
+@keyframes turn-reel{
+  0%{transform:rotateY(-64deg) rotateX(-114deg) scale3d(.56,.56,.56);animation-timing-function:cubic-bezier(.18,.66,.3,1)}
+  42%{transform:rotateY(-58deg) rotateX(-24deg);animation-timing-function:linear}
+  68%{transform:rotateY(-55deg) rotateX(-5deg);animation-timing-function:cubic-bezier(.45,.08,.73,.72)}
+  100%{transform:translateZ(calc(var(--radius-reel) * 3.6)) rotateY(-6deg) rotateX(45deg)}
+}
+@keyframes sign-off{0%,55%{opacity:1}72%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes reveal-home{0%,77%{opacity:1}100%{opacity:0}}
+@media(max-aspect-ratio:3/4){#intro{--radius-reel:38vmin}.signature{font-size:8vmin}}
+@media(prefers-reduced-motion:reduce){#intro[open]{display:none}}
+
+
+.follow{
+  pointer-events:none;position:fixed;top:0;left:0;z-index:80;opacity:0;
+  display:grid;place-items:center;translate:-50% -50%;width:26px;height:26px;
+  border:1px solid #639874;border-radius:50%;transition:opacity .16s,width .2s,height .2s,background .2s;
+}
+.follow.visible{opacity:1}
+.follow.link{width:44px;height:44px;background:#77ab7726}
+.follow.action{
+  translate:var(--dx,14px) var(--dy,14px);width:100px;height:34px;white-space:nowrap;overflow:hidden;
+  background:#101812e8;color:white;font-size:13px;border:0;border-radius:24px;
+}
+.refracting .card__img,.refracting .clip,.stage.refracting img{filter:url(#refract)}
+@media(prefers-reduced-motion:reduce),(hover:none){.follow{display:none}}
