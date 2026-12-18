@@ -1,6 +1,6 @@
 # 梁家浩 · 个人主页与作品集
 
-[访问主页](https://liangle0709le.github.io/personal-website/) · [浏览作品集](https://liangle0709le.github.io/personal-website/#projects) · [项目经历](https://liangle0709le.github.io/personal-website/#experience) · [个人荣誉](https://liangle0709le.github.io/personal-website/#honors) · [联系我](https://liangle0709le.github.io/personal-website/#contact)
+[访问主页](https://liangle0709le.github.io/personal-website/) · [浏览作品集](https://liangle0709le.github.io/personal-website/#projects) · [个人经历](https://liangle0709le.github.io/personal-website/#experience) · [个人荣誉](https://liangle0709le.github.io/personal-website/#honors) · [联系我](https://liangle0709le.github.io/personal-website/#contact)
 
 我在南京农业大学学习设施农业科学与工程，主要做温室设计、机械建模和程序化视频。这个网站收录了我从施工图还原的温室模型、参与研发的叶菜栽培系统，以及围绕农业、校园和科研创作的短片。
 

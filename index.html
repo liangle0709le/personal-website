@@ -19,7 +19,7 @@
     }
   </script>
   <style>html.opening::before{content:"梁家浩";display:grid;place-items:center;font-size:6vmin;font-weight:bold;position:fixed;inset:0;z-index:300;background:#f7f8f3;pointer-events:none}</style>
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body>
   <dialog id="intro" autofocus aria-label="作品集开场">
@@ -41,9 +41,8 @@
       <nav class="nav__links" id="navLinks">
         <a href="#projects">作品集</a>
         <a href="#about">关于我</a>
-        <a href="#experience">项目经历</a>
+        <a href="#experience">个人经历</a>
         <a href="#honors">个人荣誉</a>
-        <a href="#leadership">任职经历</a>
         <a href="#skills">技能</a>
         <a href="#contact">联系我 ↗</a>
       </nav>
@@ -579,39 +578,88 @@
       </div>
     </section>
 
-    <!-- 项目经历 -->
+    <!-- 个人经历 -->
     <section id="experience" class="section section--alt">
       <div class="container">
         <h2 class="section__title reveal">
           <span class="section__no">03 / EXPERIENCE</span>
-          <span class="section__cn">项目经历</span>
+          <span class="section__cn">个人经历</span>
         </h2>
-        <ul class="timeline">
-          <li class="timeline__item reveal">
-            <div class="timeline__time">2025.09 – 至今</div>
-            <div class="timeline__body">
-              <h3>国家级 SRT 科研项目 · 新型耐阴作物大棚设计与优化</h3>
-              <p class="timeline__role">角色：项目成员</p>
-              <p>参与耐阴作物栽培大棚遮阳方案优选，基于 6 组遮阳率/颜色对比试验（2025.09–10 实测温光数据）确定 75% 黑色遮阳网为最优；参与大棚结构设计与参数化建模，基于烟囱效应（热压通风）完成大跨度不对称坡屋面构型设计。</p>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__time">2025.06 – 2025.12</div>
-            <div class="timeline__body">
-              <h3>论文 · 高温干旱背景下植物病害防控策略优化研究</h3>
-              <p class="timeline__role">角色：第二作者</p>
-              <p>参与梳理高温干旱（干热风）对植物病害发生规律的机制，归纳「病菌扩散加速—植物抗性下降—常规用药失效」连锁效应；参与构建干热环境植物病害「三位一体」防控优化框架（提升抗逆能力、生态精准防控、化学用药优化）。</p>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__time">2024 年 11 月 – 2026 年 1 月</div>
-            <div class="timeline__body">
-              <h3>专利 · 定植-栽培-采收一体的叶菜立体闭环栽培生产系统</h3>
-              <p class="timeline__role">角色：成员（专利）</p>
-              <p>参与「定植-栽培-采收一体」的叶菜立体闭环栽培生产系统专利研发，覆盖从定植、栽培到采收的闭环流程设计。</p>
-            </div>
-          </li>
-        </ul>
+        <div class="experience-grid">
+          <div class="experience-group" id="research">
+            <h3>科研项目</h3>
+            <details class="entry" open>
+              <summary>
+                <span class="entry-meta">2025.09 – 至今</span>
+                <strong>国家级 SRT 科研项目 · 新型耐阴作物大棚设计与优化</strong>
+              </summary>
+              <div class="timeline__body">
+                <p class="timeline__role">角色：项目成员</p>
+                <p>参与耐阴作物栽培大棚遮阳方案优选，基于 6 组遮阳率/颜色对比试验（2025.09–10 实测温光数据）确定 75% 黑色遮阳网为最优；参与大棚结构设计与参数化建模，基于烟囱效应（热压通风）完成大跨度不对称坡屋面构型设计。</p>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <span class="entry-meta">2025.06 – 2025.12</span>
+                <strong>论文 · 高温干旱背景下植物病害防控策略优化研究</strong>
+              </summary>
+              <div class="timeline__body">
+                <p class="timeline__role">角色：第二作者</p>
+                <p>参与梳理高温干旱（干热风）对植物病害发生规律的机制，归纳「病菌扩散加速—植物抗性下降—常规用药失效」连锁效应；参与构建干热环境植物病害「三位一体」防控优化框架（提升抗逆能力、生态精准防控、化学用药优化）。</p>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <span class="entry-meta">2024 年 11 月 – 2026 年 1 月</span>
+                <strong>专利 · 定植-栽培-采收一体的叶菜立体闭环栽培生产系统</strong>
+              </summary>
+              <div class="timeline__body">
+                <p class="timeline__role">角色：成员（专利）</p>
+                <p>参与「定植-栽培-采收一体」的叶菜立体闭环栽培生产系统专利研发，覆盖从定植、栽培到采收的闭环流程设计。</p>
+              </div>
+            </details>
+          </div>
+          <div class="experience-group" id="leadership">
+            <h3>校园任职</h3>
+            <details class="entry" open>
+              <summary>
+                <span class="entry-meta">校团委 · 大学生艺术团</span>
+                <strong>麦浪合唱团 · 副团长兼指挥</strong>
+              </summary>
+              <div class="timeline__body">
+                <ul class="timeline__points">
+                  <li>担任合唱团副团长兼指挥，负责团队日常排练计划制定、声部训练指导及演出曲目编排，提升团队整体演唱水平与艺术表现力。</li>
+                  <li>以演员 / 节目负责人身份参与省级、校级演出 15 场，具备丰富的舞台实践与大型活动执行经验。</li>
+                  <li>在「桑陌雩歌 春野和鸣」南京农业大学麦浪合唱团专场音乐会中担任指挥与艺术总监，统筹整场音乐会的台本设计，负责从策划到演出的全流程管理。</li>
+                </ul>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <span class="entry-meta">园艺学院 · 社团联合会</span>
+                <strong>副部长</strong>
+              </summary>
+              <div class="timeline__body">
+                <ul class="timeline__points">
+                  <li>协助部长统筹社团招新、学术沙龙、趣味园艺体验等全年各类活动的落地执行，协调 3 个以上社团分工对接，保障活动参与人数与现场满意度达标。</li>
+                  <li>协同管理社联下辖 8 个社团的日常运营，负责活动备案审核、经费审批及年度考核等事务，规范社团管理流程。</li>
+                  <li>承担社团与学院、校社联及校外合作单位的沟通对接工作，联动校外园艺相关商家与行业机构拓展活动资源，丰富活动供给形式，提升社团活动影响力。</li>
+                </ul>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <span class="entry-meta">园艺学院 · 设施 241 班</span>
+                <strong>班长</strong>
+              </summary>
+              <div class="timeline__body">
+                <ul class="timeline__points">
+                  <li>在2024-2025学年担任设施241班班长</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -659,54 +707,11 @@
       </div>
     </section>
 
-    <!-- 任职经历 -->
-    <section id="leadership" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title reveal">
-          <span class="section__no">05 / LEADERSHIP</span>
-          <span class="section__cn">任职经历</span>
-        </h2>
-        <ul class="timeline">
-          <li class="timeline__item reveal">
-            <div class="timeline__time">校团委 · 大学生艺术团</div>
-            <div class="timeline__body">
-              <h3>麦浪合唱团 · 副团长兼指挥</h3>
-              <ul class="timeline__points">
-                <li>担任合唱团副团长兼指挥，负责团队日常排练计划制定、声部训练指导及演出曲目编排，提升团队整体演唱水平与艺术表现力。</li>
-                <li>以演员 / 节目负责人身份参与省级、校级演出 15 场，具备丰富的舞台实践与大型活动执行经验。</li>
-                <li>在「桑陌雩歌 春野和鸣」南京农业大学麦浪合唱团专场音乐会中担任指挥与艺术总监，统筹整场音乐会的台本设计，负责从策划到演出的全流程管理。</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__time">园艺学院 · 社团联合会</div>
-            <div class="timeline__body">
-              <h3>副部长</h3>
-              <ul class="timeline__points">
-                <li>协助部长统筹社团招新、学术沙龙、趣味园艺体验等全年各类活动的落地执行，协调 3 个以上社团分工对接，保障活动参与人数与现场满意度达标。</li>
-                <li>协同管理社联下辖 8 个社团的日常运营，负责活动备案审核、经费审批及年度考核等事务，规范社团管理流程。</li>
-                <li>承担社团与学院、校社联及校外合作单位的沟通对接工作，联动校外园艺相关商家与行业机构拓展活动资源，丰富活动供给形式，提升社团活动影响力。</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__time">园艺学院 · 设施 241 班</div>
-            <div class="timeline__body">
-              <h3>班长</h3>
-              <ul class="timeline__points">
-                <li>在2024-2025学年担任设施241班班长</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
     <!-- 技能 -->
     <section id="skills" class="section">
       <div class="container">
         <h2 class="section__title reveal">
-          <span class="section__no">06 / SKILLS</span>
+          <span class="section__no">05 / SKILLS</span>
           <span class="section__cn">技能</span>
         </h2>
         <div class="skill-grid reveal">
@@ -743,7 +748,7 @@
     <section id="contact" class="section section--alt">
       <div class="container">
         <h2 class="section__title reveal">
-          <span class="section__no">07 / CONTACT</span>
+          <span class="section__no">06 / CONTACT</span>
           <span class="section__cn">联系我</span>
         </h2>
         <div class="contact reveal">
