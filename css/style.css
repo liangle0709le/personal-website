@@ -92,10 +92,8 @@ summary{cursor:pointer;color:var(--primary)}
 
 
 .about,.edu-item,.timeline__item,.honor-group{display:grid;grid-template-columns:27% 1fr;gap:4%}
-.about{grid-template-columns:21% 1fr 34%;align-items:center}
+.about{align-items:center}
 .portrait{max-height:320px;object-fit:contain;object-position:left}
-.about__text{font-size:clamp(18px,1.45vw,26px)}
-.about__text p+p{margin-top:16px}
 .about__card-row,.honor-list li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
 #education,#honors,#skills{background:#eef1e9}
 h3{font-size:clamp(20px,1.8vw,32px);line-height:1.45}
@@ -180,7 +178,6 @@ body:has(#filmDialog[open]) { overflow: hidden; }
  .solid{padding:0 20px;height:48px}
  .stat{gap:10px}
  .about{grid-template-columns:30% 1fr;gap:24px}
- .about__card{grid-column:1/-1}
  .skill-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:760px){
