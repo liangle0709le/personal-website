@@ -6,7 +6,7 @@
 
 ## 作品集
 
-共 20 项作品。进入[作品集](https://liangle0709le.github.io/personal-website/#projects)后，可以按「3D可视化项目」「专利项目」「程序化视频」筛选。下方链接可直接打开交互模型或播放视频。
+共 19 项作品。进入[作品集](https://liangle0709le.github.io/personal-website/#projects)后，可以按「3D可视化项目」「专利项目」「程序化视频」筛选。下方链接可直接打开交互模型或播放视频。
 
 ### 温室 3D 可视化 · 10 项
 
@@ -26,18 +26,17 @@
 
 沿着「口」字形闭环产线，查看栽培板如何上架、流转和采收。交互演示可拆解龙门双机械手，观察两套机构如何配合完成顶升和取板。
 
-### 程序化视频 · 9 部
+### 程序化视频 · 8 部
 
-| 作品 | 时长 | 相关学院 |
+| 作品 | 时长 | 学院或主题 |
 | --- | ---: | --- |
 | [归田](https://liangle0709le.github.io/personal-website/assets/videos/guitian.mp4) | 00:48 | 人文与社会发展学院 |
 | [未来吃什么](https://liangle0709le.github.io/personal-website/assets/videos/future.mp4) | 00:30 | 食品科技学院 |
 | [食品大战僵尸](https://liangle0709le.github.io/personal-website/assets/videos/food.mp4) | 00:30 | 食品科技学院 |
-| [一页田野](https://liangle0709le.github.io/personal-website/assets/videos/page.mp4) | 00:30 | 外国语学院 |
+| [一页田野](https://liangle0709le.github.io/personal-website/assets/videos/page.mp4) | 00:30 | 《新农科学术英语综合教程》教材介绍 |
 | [一叶之间](https://liangle0709le.github.io/personal-website/assets/videos/leaf.mp4) | 01:30 | 植物保护学院 |
 | [NAUers 的百变风格](https://liangle0709le.github.io/personal-website/assets/videos/nauers.mp4) | 00:14 | 校训主题 · 信息管理学院教师指导 |
 | [万物有理](https://liangle0709le.github.io/personal-website/assets/videos/science.mp4) | 00:30 | 理学院 |
-| [从一粒种子到一个世界](https://liangle0709le.github.io/personal-website/assets/videos/seed.mp4) | 00:30 | 外国语学院 |
 | [Field](https://liangle0709le.github.io/personal-website/assets/videos/field.mp4) | 00:30 | 外国语学院 |
 
 ## 本地预览
@@ -65,7 +64,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 新增视频
 
 1. 将成片和封面放入 `assets/videos/`，例如 `field.mp4` 和 `field.jpg`。建议使用 H.264 视频和 AAC 音频。
-2. 在 `index.html` 的 `#projects` 中复制一张 `data-cat="video"` 卡片，更新编号、标题、相关学院、时长、封面、播放链接及无障碍标签。保留封面和播放按钮上的 `data-film`，播放器会在点击时加载视频。
+2. 在 `index.html` 的 `#projects` 中复制一张 `data-cat="video"` 卡片，更新编号、标题、学院或主题、时长、封面、播放链接及无障碍标签。保留封面和播放按钮上的 `data-film`，播放器会在点击时加载视频。
 3. 同步更新首屏作品总数、「全部」和「程序化视频」的计数，以及本页作品表。
 4. 本地检查分类筛选、弹窗播放、新窗口打开和关闭后停止播放。
 
