@@ -442,3 +442,19 @@ img { display: block; max-width: 100%; }
   .edu-item__time { flex-basis: auto; }
   .section { padding: 56px 0; }
 }
+
+/* 程序化视频 */
+.card[data-cat="video"] .card__img { display: block; object-fit: contain; }
+.film-duration {
+  position: absolute; right: 12px; bottom: 12px; padding: 5px 10px;
+  color: #fff; background: #080d1acc; border-radius: 6px;
+  font-size: .84rem; font-variant-numeric: tabular-nums;
+}
+#filmDialog {
+  margin: auto; width: min(1100px, 94vw); max-height: 94dvh;
+  background: #050912; border: 1px solid var(--border); border-radius: var(--radius);
+}
+#filmDialog::backdrop { background: rgba(4,8,18,.88); }
+#filmDialog video { display: block; width: 100%; max-height: calc(94dvh - 80px); }
+#filmDialog form { flex-shrink: 0; }
+body:has(#filmDialog[open]) { overflow: hidden; }

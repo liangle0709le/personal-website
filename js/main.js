@@ -202,3 +202,33 @@ if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behav
     if (e.key === 'Escape') closeModal();
   });
 })();
+
+// 程序化视频按需加载，关闭时释放媒体资源
+(function () {
+  const dialog = document.getElementById('filmDialog');
+  const player = dialog.querySelector('video');
+  const title = document.getElementById('filmTitle');
+
+  document.querySelectorAll('[data-film]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const card = link.closest('.card');
+      title.textContent = card.querySelector('.card__title').textContent;
+      player.poster = card.querySelector('img').src;
+      player.src = link.href;
+      dialog.showModal();
+      player.play().catch(() => {
+        if (player.error) title.textContent = '播放失败，请尝试新窗口打开';
+      });
+    });
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+  });
+})();
