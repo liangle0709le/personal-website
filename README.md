@@ -6,7 +6,7 @@
 
 ## 作品集
 
-共 22 项作品。进入[作品集](https://liangle0709le.github.io/personal-website/#projects)后，可以按「3D可视化项目」「专利项目」「程序化视频」筛选。下方链接可直接打开交互模型或播放视频。
+共 20 项作品。进入[作品集](https://liangle0709le.github.io/personal-website/#projects)后，可以按「3D可视化项目」「专利项目」「程序化视频」筛选。下方链接可直接打开交互模型或播放视频。
 
 ### 温室 3D 可视化 · 10 项
 
@@ -26,21 +26,19 @@
 
 沿着「口」字形闭环产线，查看栽培板如何上架、流转和采收。交互演示可拆解龙门双机械手，观察两套机构如何配合完成顶升和取板。
 
-### 程序化视频 · 11 部
+### 程序化视频 · 9 部
 
-| 作品 | 时长 | 内容 |
+| 作品 | 时长 | 相关学院 |
 | --- | ---: | --- |
-| [归田](https://liangle0709le.github.io/personal-website/assets/videos/guitian.mp4) | 00:48 | 一粒稻谷穿过古籍与田野，串起南农的百年校史。 |
-| [未来吃什么](https://liangle0709le.github.io/personal-website/assets/videos/future.mp4) | 00:30 | 从麦田到实验室，用实拍镜头介绍食品科学与工程。 |
-| [从一颗细胞到 2000 升](https://liangle0709le.github.io/personal-website/assets/videos/cell.mp4) | 00:30 | 用动态数字和细胞图解呈现细胞培养肉的规模化生产。 |
-| [食品大战僵尸](https://liangle0709le.github.io/personal-website/assets/videos/food.mp4) | 00:30 | 把食品科技学院的专业介绍做成一场闯关动画。 |
-| [一页田野](https://liangle0709le.github.io/personal-website/assets/videos/page.mp4) | 00:30 | 翻开《新农科学术英语综合教程》，从目录走进书页里的田野。 |
-| [一叶之间](https://liangle0709le.github.io/personal-website/assets/videos/leaf.mp4) | 01:30 | 从历史影像到科研现场，回顾南京农业大学植物保护学院的发展。 |
-| [NAUers 的百变风格](https://liangle0709le.github.io/personal-website/assets/videos/nauers.mp4) | 00:14 | 双人并肩奔跑，在不同画风中演绎「诚朴勤仁」。 |
-| [万物有理](https://liangle0709le.github.io/personal-website/assets/videos/science.mp4) | 00:30 | 从棱镜分光到科研论文，走进南京农业大学理学院。 |
-| [南京农业大学校歌](https://liangle0709le.github.io/personal-website/assets/videos/anthem.mp4) | 00:59 | 以钟山、校园与稻田的插画演绎校歌第二段至尾声。 |
-| [从一粒种子到一个世界](https://liangle0709le.github.io/personal-website/assets/videos/seed.mp4) | 00:30 | 从种子萌发开始，介绍《新农科学术英语综合教程》。 |
-| [Field](https://liangle0709le.github.io/personal-website/assets/videos/field.mp4) | 00:30 | 用课堂、演讲和田野镜头介绍南京农业大学外国语学院。 |
+| [归田](https://liangle0709le.github.io/personal-website/assets/videos/guitian.mp4) | 00:48 | 人文与社会发展学院 |
+| [未来吃什么](https://liangle0709le.github.io/personal-website/assets/videos/future.mp4) | 00:30 | 食品科技学院 |
+| [食品大战僵尸](https://liangle0709le.github.io/personal-website/assets/videos/food.mp4) | 00:30 | 食品科技学院 |
+| [一页田野](https://liangle0709le.github.io/personal-website/assets/videos/page.mp4) | 00:30 | 外国语学院 |
+| [一叶之间](https://liangle0709le.github.io/personal-website/assets/videos/leaf.mp4) | 01:30 | 植物保护学院 |
+| [NAUers 的百变风格](https://liangle0709le.github.io/personal-website/assets/videos/nauers.mp4) | 00:14 | 校训主题 · 信息管理学院教师指导 |
+| [万物有理](https://liangle0709le.github.io/personal-website/assets/videos/science.mp4) | 00:30 | 理学院 |
+| [从一粒种子到一个世界](https://liangle0709le.github.io/personal-website/assets/videos/seed.mp4) | 00:30 | 外国语学院 |
+| [Field](https://liangle0709le.github.io/personal-website/assets/videos/field.mp4) | 00:30 | 外国语学院 |
 
 ## 本地预览
 
@@ -67,7 +65,7 @@ python -m http.server 8000 --bind 127.0.0.1
 ## 新增视频
 
 1. 将成片和封面放入 `assets/videos/`，例如 `field.mp4` 和 `field.jpg`。建议使用 H.264 视频和 AAC 音频。
-2. 在 `index.html` 的 `#projects` 中复制一张 `data-cat="video"` 卡片，更新编号、标题、简介、时长、封面、播放链接及无障碍标签。保留封面和播放按钮上的 `data-film`，播放器会在点击时加载视频。
+2. 在 `index.html` 的 `#projects` 中复制一张 `data-cat="video"` 卡片，更新编号、标题、相关学院、时长、封面、播放链接及无障碍标签。保留封面和播放按钮上的 `data-film`，播放器会在点击时加载视频。
 3. 同步更新首屏作品总数、「全部」和「程序化视频」的计数，以及本页作品表。
 4. 本地检查分类筛选、弹窗播放、新窗口打开和关闭后停止播放。
 
