@@ -35,7 +35,7 @@
 | [食品大战僵尸](https://liangle0709le.github.io/personal-website/assets/videos/food.mp4) | 00:30 | 食品科技学院 |
 | [一页田野](https://liangle0709le.github.io/personal-website/assets/videos/page.mp4) | 00:30 | 《新农科学术英语综合教程》教材介绍 |
 | [一叶之间](https://liangle0709le.github.io/personal-website/assets/videos/leaf.mp4) | 01:30 | 植物保护学院 |
-| [NAUers 的百变风格](https://liangle0709le.github.io/personal-website/assets/videos/nauers.mp4) | 00:14 | 校训主题 · 信息管理学院教师指导 |
+| [NAUers 的百变风格](https://liangle0709le.github.io/personal-website/assets/videos/nauers.mp4) | 00:14 | 南京农业大学校训主题短片 |
 | [万物有理](https://liangle0709le.github.io/personal-website/assets/videos/science.mp4) | 00:30 | 理学院 |
 | [Field](https://liangle0709le.github.io/personal-website/assets/videos/field.mp4) | 00:30 | 外国语学院 |
 
