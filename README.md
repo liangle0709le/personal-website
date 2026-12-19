@@ -6,7 +6,7 @@
 
 ## 作品集
 
-共 19 项作品。进入[作品集](https://liangle0709le.github.io/personal-website/#projects)后，可以按「3D可视化项目」「专利项目」「程序化视频」筛选。下方链接可直接打开交互模型或播放视频。
+共 20 项作品。进入[作品集](https://liangle0709le.github.io/personal-website/#projects)后，可以按「3D可视化项目」「专利项目」「程序化视频」筛选。下方链接可直接打开交互模型或播放视频。
 
 ### 温室 3D 可视化 · 10 项
 
@@ -26,7 +26,7 @@
 
 沿着「口」字形闭环产线，查看栽培板如何上架、流转和采收。交互演示可拆解龙门双机械手，观察两套机构如何配合完成顶升和取板。
 
-### 程序化视频 · 8 部
+### 程序化视频 · 9 部
 
 | 作品 | 时长 | 学院或主题 |
 | --- | ---: | --- |
@@ -38,6 +38,7 @@
 | [NAUers 的百变风格](https://liangle0709le.github.io/personal-website/assets/videos/nauers.mp4) | 00:14 | 南京农业大学校训主题短片 |
 | [万物有理](https://liangle0709le.github.io/personal-website/assets/videos/science.mp4) | 00:30 | 理学院 |
 | [Field](https://liangle0709le.github.io/personal-website/assets/videos/field.mp4) | 00:30 | 外国语学院 |
+| [瞳境](https://liangle0709le.github.io/personal-website/assets/videos/insight.mp4) | 00:43 | 动物医学院 |
 
 ## 本地预览
 
